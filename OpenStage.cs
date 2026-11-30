@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
@@ -16,7 +16,7 @@ public class OpenStage : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        Stage_name = PlayerPrefs.GetString("Clear_stage", "");@//GoalChecker‚Å•Û‘¶‚µ‚½Stage_name‚ğŒÄ‚Ño‚·
+        Stage_name = PlayerPrefs.GetString("Clear_stage", "");ã€€//GoalCheckerã§ä¿å­˜ã—ãŸStage_nameã‚’å‘¼ã³å‡ºã™
         Stage1.SetActive(true);
         Stage2.SetActive(false);
         Stage3.SetActive(false);

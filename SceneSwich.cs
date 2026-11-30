@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -19,7 +19,7 @@ public class SceneSwich : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        Stage_num = PlayerPrefs.GetInt("Stage", 0);@//GoalChecker‚Å•Û‘¶‚µ‚½Stage_num‚ğŒÄ‚Ño‚·
+        Stage_num = PlayerPrefs.GetInt("Stage", 0);ã€€//GoalCheckerã§ä¿å­˜ã—ãŸStage_numã‚’å‘¼ã³å‡ºã™
     }
 
 

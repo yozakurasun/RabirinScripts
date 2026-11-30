@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -7,9 +7,9 @@ using TMPro;
 
 public class FadeSceneLoader : MonoBehaviour
 {
-    public string SceneName;            // •\¦‚·‚éƒV[ƒ“‚Ì–¼‘O
-    public Image FadePanel;             // ƒtƒF[ƒh—p‚ÌUIƒpƒlƒ‹(Image)
-    public float fadeDuration = 1.0f;   // ƒtƒF[ƒh‚ÌŠ®—¹‚É‚©‚©‚éŠÔ
+    public string SceneName;            // è¡¨ç¤ºã™ã‚‹ã‚·ãƒ¼ãƒ³ã®åå‰
+    public Image FadePanel;             // ãƒ•ã‚§ãƒ¼ãƒ‰ç”¨ã®UIãƒ‘ãƒãƒ«(Image)
+    public float fadeDuration = 1.0f;   // ãƒ•ã‚§ãƒ¼ãƒ‰ã®å®Œäº†ã«ã‹ã‹ã‚‹æ™‚é–“
 
     // Start is called before the first frame update
     private void Start()
@@ -24,23 +24,23 @@ public class FadeSceneLoader : MonoBehaviour
 
     public IEnumerator FadeOutAndLoadScene()
     {
-        FadePanel.enabled = true;               // ƒpƒlƒ‹‚ğ—LŒø‰»
-        float elapsedTime = 0.0f;               // Œo‰ßŠÔ‚ğ‰Šú‰»
-        Color startColor = FadePanel.color;     // ƒtƒF[ƒhƒpƒlƒ‹‚ÌŠJnF‚ğæ“¾ 
-        Color endColor = new Color(startColor.r, startColor.g, startColor.b, 1.0f);     // ƒtƒF[ƒhƒpƒlƒ‹‚ÌÅIF‚ğİ’è
+        FadePanel.enabled = true;               // ãƒ‘ãƒãƒ«ã‚’æœ‰åŠ¹åŒ–
+        float elapsedTime = 0.0f;               // çµŒéæ™‚é–“ã‚’åˆæœŸåŒ–
+        Color startColor = FadePanel.color;     // ãƒ•ã‚§ãƒ¼ãƒ‰ãƒ‘ãƒãƒ«ã®é–‹å§‹è‰²ã‚’å–å¾— 
+        Color endColor = new Color(startColor.r, startColor.g, startColor.b, 1.0f);     // ãƒ•ã‚§ãƒ¼ãƒ‰ãƒ‘ãƒãƒ«ã®æœ€çµ‚è‰²ã‚’è¨­å®š
 
         string sceneName;
 
-        // ƒtƒF[ƒhƒAƒEƒgƒAƒjƒ[ƒVƒ‡ƒ“‚ğÀs
+        // ãƒ•ã‚§ãƒ¼ãƒ‰ã‚¢ã‚¦ãƒˆã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã‚’å®Ÿè¡Œ
         while(elapsedTime < fadeDuration)
         {
-            elapsedTime += Time.deltaTime;                              // Œo‰ßŠÔ‚ğ‘‚â‚·
-            float t = Mathf.Clamp01(elapsedTime / fadeDuration);        // ƒtƒF[ƒh‚Ìis“x‚ğŒvZ
-            FadePanel.color = Color.Lerp(startColor, endColor, t);      // ƒpƒlƒ‹‚ÌF‚ğ•ÏX‚µ‚ÄƒtƒF[ƒhƒAƒEƒg
-            yield return null;                                          // 1ƒtƒŒ[ƒ€‘Ò‹@
+            elapsedTime += Time.deltaTime;                              // çµŒéæ™‚é–“ã‚’å¢—ã‚„ã™
+            float t = Mathf.Clamp01(elapsedTime / fadeDuration);        // ãƒ•ã‚§ãƒ¼ãƒ‰ã®é€²è¡Œåº¦ã‚’è¨ˆç®—
+            FadePanel.color = Color.Lerp(startColor, endColor, t);      // ãƒ‘ãƒãƒ«ã®è‰²ã‚’å¤‰æ›´ã—ã¦ãƒ•ã‚§ãƒ¼ãƒ‰ã‚¢ã‚¦ãƒˆ
+            yield return null;                                          // 1ãƒ•ãƒ¬ãƒ¼ãƒ å¾…æ©Ÿ
         }
 
-        FadePanel.color = endColor;     // ƒtƒF[ƒh‚ªI—¹‚µ‚½‚çÅIF‚Éİ’è
+        FadePanel.color = endColor;     // ãƒ•ã‚§ãƒ¼ãƒ‰ãŒçµ‚äº†ã—ãŸã‚‰æœ€çµ‚è‰²ã«è¨­å®š
         SceneManager.LoadScene(SceneName);
     }
 

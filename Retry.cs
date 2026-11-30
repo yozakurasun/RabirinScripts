@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -8,8 +8,8 @@ public class Retry : MonoBehaviour
 {
     public string Stage_name;
     public string sceneSelect;
-    public Image fadePanel;             // ƒtƒF[ƒh—p‚ÌUIƒpƒlƒ‹iImagej
-    public float fadeDuration = 1.0f;   // ƒtƒF[ƒh‚ÌŠ®—¹‚É‚©‚©‚éŠÔ
+    public Image fadePanel;             // ãƒ•ã‚§ãƒ¼ãƒ‰ç”¨ã®UIãƒ‘ãƒãƒ«ï¼ˆImageï¼‰
+    public float fadeDuration = 1.0f;   // ãƒ•ã‚§ãƒ¼ãƒ‰ã®å®Œäº†ã«ã‹ã‹ã‚‹æ™‚é–“
     public bool fadeIn;
 
     public void ChangeScene(string sceneName)
@@ -32,35 +32,35 @@ public class Retry : MonoBehaviour
         }
         else
         {
-            Debug.Log("ƒXƒe[ƒWŠJ•ú‚³‚ê‚Ä‚¢‚Ü‚¹‚ñ");
+            Debug.Log("ã‚¹ãƒ†ãƒ¼ã‚¸é–‹æ”¾ã•ã‚Œã¦ã„ã¾ã›ã‚“");
         }
     }
 
     // Start is called before the first frame update
     void Start()
     {
-        Stage_name = PlayerPrefs.GetString("Retry_stage", "");@//GoalChecker‚Å•Û‘¶‚µ‚½Stage_name‚ğŒÄ‚Ño‚·
+        Stage_name = PlayerPrefs.GetString("Retry_stage", "");ã€€//GoalCheckerã§ä¿å­˜ã—ãŸStage_nameã‚’å‘¼ã³å‡ºã™
     }
 
     // Update is called once per frame
     public IEnumerator FadeOutAndLoadScene()
     {
-        fadePanel.enabled = true;                 // ƒpƒlƒ‹‚ğ—LŒø‰»
-        float elapsedTime = 0.0f;                 // Œo‰ßŠÔ‚ğ‰Šú‰»
-        Color startColor = fadePanel.color;       // ƒtƒF[ƒhƒpƒlƒ‹‚ÌŠJnF‚ğæ“¾
-        Color endColor = new Color(startColor.r, startColor.g, startColor.b, 1.0f); // ƒtƒF[ƒhƒpƒlƒ‹‚ÌÅIF‚ğİ’è
+        fadePanel.enabled = true;                 // ãƒ‘ãƒãƒ«ã‚’æœ‰åŠ¹åŒ–
+        float elapsedTime = 0.0f;                 // çµŒéæ™‚é–“ã‚’åˆæœŸåŒ–
+        Color startColor = fadePanel.color;       // ãƒ•ã‚§ãƒ¼ãƒ‰ãƒ‘ãƒãƒ«ã®é–‹å§‹è‰²ã‚’å–å¾—
+        Color endColor = new Color(startColor.r, startColor.g, startColor.b, 1.0f); // ãƒ•ã‚§ãƒ¼ãƒ‰ãƒ‘ãƒãƒ«ã®æœ€çµ‚è‰²ã‚’è¨­å®š
 
-        // ƒtƒF[ƒhƒAƒEƒgƒAƒjƒ[ƒVƒ‡ƒ“‚ğÀs
+        // ãƒ•ã‚§ãƒ¼ãƒ‰ã‚¢ã‚¦ãƒˆã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã‚’å®Ÿè¡Œ
         while (elapsedTime < fadeDuration)
         {
-            elapsedTime += Time.deltaTime;                        // Œo‰ßŠÔ‚ğ‘‚â‚·
-            float t = Mathf.Clamp01(elapsedTime / fadeDuration);  // ƒtƒF[ƒh‚Ìis“x‚ğŒvZ
-            fadePanel.color = Color.Lerp(startColor, endColor, t); // ƒpƒlƒ‹‚ÌF‚ğ•ÏX‚µ‚ÄƒtƒF[ƒhƒAƒEƒg
-            yield return null;                                     // 1ƒtƒŒ[ƒ€‘Ò‹@
+            elapsedTime += Time.deltaTime;                        // çµŒéæ™‚é–“ã‚’å¢—ã‚„ã™
+            float t = Mathf.Clamp01(elapsedTime / fadeDuration);  // ãƒ•ã‚§ãƒ¼ãƒ‰ã®é€²è¡Œåº¦ã‚’è¨ˆç®—
+            fadePanel.color = Color.Lerp(startColor, endColor, t); // ãƒ‘ãƒãƒ«ã®è‰²ã‚’å¤‰æ›´ã—ã¦ãƒ•ã‚§ãƒ¼ãƒ‰ã‚¢ã‚¦ãƒˆ
+            yield return null;                                     // 1ãƒ•ãƒ¬ãƒ¼ãƒ å¾…æ©Ÿ
         }
 
-        fadePanel.color = endColor;  // ƒtƒF[ƒh‚ªŠ®—¹‚µ‚½‚çÅIF‚Éİ’è
+        fadePanel.color = endColor;  // ãƒ•ã‚§ãƒ¼ãƒ‰ãŒå®Œäº†ã—ãŸã‚‰æœ€çµ‚è‰²ã«è¨­å®š
         sceneSelect = Stage_name;
-        SceneManager.LoadScene(sceneSelect); // ƒV[ƒ“‚ğƒ[ƒh‚µ‚Äƒƒjƒ…[ƒV[ƒ“‚É‘JˆÚ
+        SceneManager.LoadScene(sceneSelect); // ã‚·ãƒ¼ãƒ³ã‚’ãƒ­ãƒ¼ãƒ‰ã—ã¦ãƒ¡ãƒ‹ãƒ¥ãƒ¼ã‚·ãƒ¼ãƒ³ã«é·ç§»
     }
 }
